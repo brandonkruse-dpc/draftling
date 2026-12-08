@@ -28,6 +28,25 @@ in the git log.
   ("type 1", `microjournal_rev8_type1`). See
   HARDWARE.md.
 
+### Changed
+
+- **Faster reTerminal Sticky typing refreshes**: SSD1677 panels now use
+  the longer Sticky-specific waveform phase schedule, targeting
+  200-220 ms, and byte-aligned update windows. Refreshes are queued and
+  coalesced while the panel is busy. After 120 partial updates, a clean
+  full refresh runs after 600 ms of inactivity. SSD2677 panels retain
+  their existing refresh path.
+
+### Fixed
+
+- **Seeed reTerminal Sticky full refresh**: Ctrl+R and other explicit
+  full-refresh requests now run a real full refresh on both the SSD1677
+  and SSD2677 panel variants. This provides a recovery option for
+  ghosting while ordinary edits continue to use fast refreshes.
+- **Responsive reTerminal Sticky interface**: waiting for the SSD1677
+  refresh no longer blocks editor timers, keeping the title and status
+  bars steady while typing.
+
 ## [1.0.34] - 2026-12-04
 
 ### Changed
